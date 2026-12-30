@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9f0e8">
+<title>Wedding & Post-Wedding Financial Planner</title>
+<style>
+:root{
+  --bg:#f5f7f2;--surface:#fff;--surface-2:#eef3ec;--sage:#78927b;--sage-dark:#49634e;
+  --sage-soft:#dce8dc;--ink:#25352a;--muted:#718075;--line:#e3eae1;--gold:#c49b62;
+  --danger:#b65f5f;--shadow:0 12px 35px rgba(47,70,50,.07);--radius:20px
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:1120px;margin:auto;padding:28px 20px 56px}
+.hero{position:relative;overflow:hidden;padding:30px;border-radius:26px;background:linear-gradient(125deg,#e5eee3,#f7f3e9 75%);border:1px solid #e0e9df}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(120,146,123,.22);border-radius:50%;right:-55px;top:-105px;box-shadow:0 0 0 24px rgba(120,146,123,.05),0 0 0 48px rgba(120,146,123,.04)}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);font-weight:800}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:10px 0 8px;max-width:680px}
+.subtitle{color:#66766a;margin:0;max-width:650px;font-size:14px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pill{border:1px solid rgba(73,99,78,.16);background:rgba(255,255,255,.55);padding:7px 12px;border-radius:30px;font-size:12px;color:var(--sage-dark);font-weight:650}
+.section-title{font-size:18px;margin:28px 0 14px;font-weight:750;letter-spacing:-.3px}
+.grid{display:grid;gap:14px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
+.metric,.panel,.month-card,.phase-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.metric{padding:17px}
+.metric .label{font-size:12px;color:var(--muted);font-weight:650}
+.metric .value{font-size:clamp(18px,2.4vw,25px);font-weight:800;letter-spacing:-.7px;margin-top:5px}
+.metric .hint{font-size:11px;color:var(--muted);margin-top:3px}
+.progress-panel{padding:22px;margin-top:14px}
+.progress-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.progress-number{font-size:30px;font-weight:850;letter-spacing:-1px}
+.progress-track{height:13px;background:#edf1eb;border-radius:30px;overflow:hidden;margin:14px 0 9px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#8ca88d,#58775d);border-radius:30px;transition:width .25s}
+.progress-foot{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.allocation{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.alloc{padding:15px;background:#f9fbf8;border:1px solid var(--line);border-radius:15px}
+.alloc strong{display:block;font-size:17px;margin-top:5px}
+.alloc span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:28px 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:10px;font-weight:700}
+.tab.active{background:var(--sage-soft);color:var(--sage-dark)}
+.tab-content[hidden]{display:none}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar p{margin:0;color:var(--muted);font-size:13px}
+.month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.month-card{padding:18px}
+.month-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.month-name{font-weight:800;font-size:16px}
+.month-total{font-size:12px;color:var(--sage-dark);background:var(--surface-2);padding:5px 9px;border-radius:20px;font-weight:700}
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid #edf1eb}
+.check-row input[type=checkbox]{accent-color:var(--sage-dark);width:17px;height:17px;margin:3px 0 0;flex:0 0 auto}
+.check-copy{flex:1;min-width:0}
+.check-copy label{font-size:13px;font-weight:650;display:block;cursor:pointer}
+.check-copy small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.amount-wrap{display:flex;align-items:center;gap:5px;margin-top:7px;color:var(--muted);font-size:12px}
+.amount-wrap input{width:125px;max-width:100%;border:1px solid var(--line);background:#fbfcfa;border-radius:8px;padding:6px 8px;color:var(--ink);font-weight:700;outline:none}
+.amount-wrap input:focus{border-color:var(--sage)}
+.note{font-size:12px;color:var(--muted);background:#f5f8f3;padding:12px 14px;border-radius:12px;margin:0 0 14px}
+.phase-list{display:grid;gap:13px}
+.phase-card{padding:18px}
+.phase-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.phase-title{font-weight:800}
+.phase-range{font-size:11px;color:var(--sage-dark);background:var(--surface-2);padding:5px 9px;border-radius:20px;white-space:nowrap}
+.phase-progress{font-size:11px;color:var(--muted);margin:5px 0 2px}
+.phase-card .check-row{padding:10px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:750;font-size:13px}
+.btn-primary{background:var(--sage-dark);color:white}
+.btn-secondary{background:#e8eee7;color:var(--sage-dark)}
+.btn-danger{background:#f7eaea;color:var(--danger)}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:28px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#26392b;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow);z-index:10}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.metrics,.allocation{grid-template-columns:repeat(2,minmax(0,1fr))}.month-grid{grid-template-columns:1fr}.app{padding:16px 13px 40px}.hero{padding:24px 20px}.progress-panel{padding:18px}}
+@media(max-width:390px){.metrics{gap:9px}.metric{padding:13px}.metric .value{font-size:18px}.alloc{padding:12px}.alloc strong{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="eyebrow">Our next chapter · Financial roadmap</div>
+    <h1>Wedding & Post-Wedding<br>Financial Planner</h1>
+    <p class="subtitle">Rencana 24 bulan untuk menyiapkan hari pernikahan, honeymoon, dan fondasi keuangan setelah menikah.</p>
+    <div class="hero-meta"><span class="pill">✦ Target 24 Bulan</span><span class="pill">🌿 Sage Green Edition</span><span class="pill">Data tersimpan otomatis di perangkat</span></div>
+  </header>
+
+  <h2 class="section-title">Dashboard keuangan</h2>
+  <section class="grid metrics">
+    <div class="metric"><div class="label">Pemasukan utama</div><div class="value">Rp10.000.000</div><div class="hint">Per bulan</div></div>
+    <div class="metric"><div class="label">Pemasukan sampingan</div><div class="value">Rp3.000.000</div><div class="hint">Per bulan</div></div>
+    <div class="metric"><div class="label">Total pemasukan</div><div class="value">Rp13.000.000</div><div class="hint">Per bulan</div></div>
+    <div class="metric"><div class="label">Target tabungan</div><div class="value">Rp8.000.000</div><div class="hint">Rp5 jt Wedding + Rp3 jt Pasca-Nikah</div></div>
+  </section>
+
+  <section class="panel progress-panel">
+    <div class="progress-head"><div><div class="label" style="color:var(--muted);font-size:12px;font-weight:700">TOTAL TABUNGAN TERKUMPUL</div><div class="progress-number" id="savedTotal">Rp0</div></div><div style="text-align:right"><div class="progress-number" id="progressPct">0%</div><div style="font-size:12px;color:var(--muted)">dari target 24 bulan</div></div></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-foot"><span>Target akhir: <strong>Rp192.000.000</strong></span><span id="remainingText">Sisa Rp192.000.000</span></div>
+  </section>
+
+  <h2 class="section-title">Rencana alokasi dana akhir</h2>
+  <section class="grid allocation">
+    <div class="alloc"><span>Wedding All-In Bogor · 400+ Pax</span><strong>Rp85.000.000</strong></div>
+    <div class="alloc"><span>Honeymoon · 4–5 Hari</span><strong>Rp15.000.000</strong></div>
+    <div class="alloc"><span>Cadangan hidup · 4 bulan × Rp7 jt</span><strong>Rp28.000.000</strong></div>
+    <div class="alloc"><span>Dana darurat & modal awal rumah</span><strong>Rp64.000.000</strong></div>
+  </section>
+
+  <nav class="tabs" aria-label="Bagian planner">
+    <button class="tab active" data-tab="monthly">01 · Tabungan bulanan</button>
+    <button class="tab" data-tab="timeline">02 · Timeline eksekusi</button>
+  </nav>
+
+  <main>
+    <section class="tab-content" id="monthly">
+      <div class="toolbar"><div><h2 class="section-title" style="margin:0 0 3px">Checklist tabungan bulanan</h2><p>Centang setelah transfer atau evaluasi pengeluaran benar-benar dilakukan.</p></div><span class="pill" id="monthlyCount">0 / 24 bulan selesai</span></div>
+      <p class="note">Nominal transfer bisa disesuaikan. Saldo progress hanya bertambah dari dua checklist transfer yang dicentang. Checklist pengeluaran harian adalah kontrol disiplin, bukan tambahan saldo tabungan.</p>
+      <div class="grid month-grid" id="monthGrid"></div>
+    </section>
+
+    <section class="tab-content" id="timeline" hidden>
+      <div class="toolbar"><div><h2 class="section-title" style="margin:0 0 3px">Timeline eksekusi</h2><p>Tandai setiap pekerjaan saat sudah selesai.</p></div><span class="pill" id="timelineCount">0 / 12 tugas selesai</span></div>
+      <div class="phase-list" id="phaseList"></div>
+    </section>
+  </main>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="exportBtn">↗ Export / Copy Laporan Progress</button>
+    <button class="btn btn-danger" id="resetBtn">Reset Data</button>
+  </div>
+  <div class="footer">Dibuat untuk merencanakan masa depan bersama · Simpanan tersimpan lokal di browser ini.</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  const STORAGE_KEY = 'wedding-post-wedding-planner-v1';
+  const TARGET = 192000000;
+  const rupiah = n => 'Rp' + Math.round(Number(n)||0).toLocaleString('id-ID');
+  const parseMoney = value => {
+    const digits = String(value ?? '').replace(/[^\d]/g,'');
+    return digits ? Number(digits) : 0;
+  };
+  const formatInput = value => parseMoney(value).toLocaleString('id-ID');
+  const phases = [
+    {title:'Fase 1',range:'Bulan 1–6',tasks:[
+      'Pisahkan 3 rekening/kantong tanpa kartu debit/QRIS',
+      'Survei 3–4 vendor all-in Bogor & test food'
+    ]},
+    {title:'Fase 2',range:'Bulan 7–12',tasks:[
+      'Kunci harga vendor & bayar DP (Rp15–20 juta)',
+      'Masukkan 100% THR Tahun ke-1 ke pos cadangan'
+    ]},
+    {title:'Fase 3',range:'Bulan 13–18',tasks:[
+      'Bayar termin ke-2 vendor (Rp22,5 juta) di H-6',
+      'Cicil cincin kawin, seserahan, dan seragam keluarga'
+    ]},
+    {title:'Fase 4',range:'Bulan 19–22',tasks:[
+      'Urus berkas KUA & jadwal technical meeting',
+      'Booking tiket pesawat & hotel honeymoon'
+    ]},
+    {title:'Fase 5',range:'Bulan 23–24',tasks:[
+      'Cairkan RDPU ke rekening bank (H-1 bulan)',
+      'Pelunasan vendor (H-14) & siapkan uang tunai hari H',
+      'Pindahkan status BPJS Kesehatan ke mandiri sebelum resign'
+    ]}
+  ];
+  const defaultState = () => ({
+    months:Array.from({length:24},()=>({wedding:false,post:false,spending:false,weddingAmount:5000000,postAmount:3000000})),
+    timeline:{}
+  });
+  let state = load();
+  function load(){
+    try{
+      const raw=localStorage.getItem(STORAGE_KEY);
+      if(!raw) return defaultState();
+      const saved=JSON.parse(raw), base=defaultState();
+      return {
+        months:base.months.map((m,i)=>({...m,...(saved.months?.[i]||{})})),
+        timeline:saved.timeline||{}
+      };
+    }catch(e){return defaultState();}
+  }
+  function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
+  function notify(message){
+    const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');
+    clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2200);
+  }
+  const monthGrid=document.getElementById('monthGrid');
+  function renderMonths(){
+    monthGrid.innerHTML='';
+    state.months.forEach((m,i)=>{
+      const card=document.createElement('article');card.className='month-card';
+      card.innerHTML=`<div class="month-top"><div class="month-name">Bulan ${i+1}</div><div class="month-total" id="monthTotal${i}">Rp0 terkumpul</div></div>
+        <div class="check-row"><input type="checkbox" id="w${i}" ${m.wedding?'checked':''}><div class="check-copy"><label for="w${i}">Transfer ke Kantong Wedding</label><small>Target awal Rp5.000.000 · 50% gaji</small><div class="amount-wrap">Rp <input inputmode="numeric" aria-label="Nominal tabungan wedding bulan ${i+1}" id="wa${i}" value="${formatInput(m.weddingAmount)}"></div></div></div>
+        <div class="check-row"><input type="checkbox" id="p${i}" ${m.post?'checked':''}><div class="check-copy"><label for="p${i}">Transfer ke Kantong Pasca-Nikah</label><small>Target awal Rp3.000.000 · 100% pemasukan sampingan</small><div class="amount-wrap">Rp <input inputmode="numeric" aria-label="Nominal tabungan pasca-nikah bulan ${i+1}" id="pa${i}" value="${formatInput(m.postAmount)}"></div></div></div>
+        <div class="check-row"><input type="checkbox" id="s${i}" ${m.spending?'checked':''}><div class="check-copy"><label for="s${i}">Pengeluaran harian terjaga maksimal Rp5.000.000</label><small>Evaluasi pengeluaran bulan ini</small></div></div>`;
+      monthGrid.appendChild(card);
+      ['w','p','s'].forEach((prefix,j)=>{
+        const key=['wedding','post','spending'][j];
+        card.querySelector('#'+prefix+i).addEventListener('change',e=>{state.months[i][key]=e.target.checked;persist();updateDashboard();});
+      });
+      [['wa','weddingAmount'],['pa','postAmount']].forEach(([prefix,key])=>{
+        const input=card.querySelector('#'+prefix+i);
+        input.addEventListener('input',()=>{const pos=input.selectionStart;const old=input.value;input.value=formatInput(old);state.months[i][key]=parseMoney(input.value);persist();updateDashboard();});
+        input.addEventListener('blur',()=>{input.value=formatInput(state.months[i][key]);});
+      });
+    });
+  }
+  function renderTimeline(){
+    const root=document.getElementById('phaseList');root.innerHTML='';
+    let taskIndex=0;
+    phases.forEach(phase=>{
+      const card=document.createElement('article');card.className='phase-card';
+      const head=document.createElement('div');head.className='phase-head';
+      head.innerHTML=`<div class="phase-title">${phase.title}</div><div class="phase-range">${phase.range}</div>`;
+      card.appendChild(head);
+      phase.tasks.forEach(task=>{
+        const id='task-'+taskIndex++;
+        const row=document.createElement('div');row.className='check-row';
+        const cb=document.createElement('input');cb.type='checkbox';cb.id=id;cb.checked=!!state.timeline[id];
+        const copy=document.createElement('div');copy.className='check-copy';
+        const label=document.createElement('label');label.htmlFor=id;label.textContent=task;
+        copy.appendChild(label);row.append(cb,copy);card.appendChild(row);
+        cb.addEventListener('change',()=>{state.timeline[id]=cb.checked;persist();updateDashboard();});
+      });
+      root.appendChild(card);
+    });
+  }
+  function updateDashboard(){
+    const total=state.months.reduce((sum,m)=>sum+(m.wedding?Number(m.weddingAmount)||0:0)+(m.post?Number(m.postAmount)||0:0),0);
+    const pct=Math.min(100,total/TARGET*100);
+    document.getElementById('savedTotal').textContent=rupiah(total);
+    document.getElementById('progressPct').textContent=(total/TARGET*100).toLocaleString('id-ID',{maximumFractionDigits:1})+'%';
+    document.getElementById('progressFill').style.width=pct+'%';
+    document.getElementById('remainingText').textContent=total>=TARGET?'Target tercapai!':`Sisa ${rupiah(TARGET-total)}`;
+    let completedMonths=0;
+    state.months.forEach((m,i)=>{
+      if(m.wedding&&m.post&&m.spending)completedMonths++;
+      const subtotal=(m.wedding?Number(m.weddingAmount)||0:0)+(m.post?Number(m.postAmount)||0:0);
+      const el=document.getElementById('monthTotal'+i);if(el)el.textContent=rupiah(subtotal)+' terkumpul';
+    });
+    document.getElementById('monthlyCount').textContent=`${completedMonths} / 24 bulan selesai`;
+    const totalTasks=phases.reduce((s,p)=>s+p.tasks.length,0);
+    const done=Object.values(state.timeline).filter(Boolean).length;
+    document.getElementById('timelineCount').textContent=`${done} / ${totalTasks} tugas selesai`;
+  }
+  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));
+    document.querySelectorAll('.tab-content').forEach(s=>s.hidden=s.id!==btn.dataset.tab);
+  }));
+  document.getElementById('resetBtn').addEventListener('click',()=>{
+    if(confirm('Yakin ingin reset seluruh checklist dan nominal ke pengaturan awal? Data yang tersimpan di browser ini akan dihapus.')){
+      state=defaultState();persist();renderMonths();renderTimeline();updateDashboard();notify('Data berhasil direset.');
+    }
+  });
+  document.getElementById('exportBtn').addEventListener('click',async()=>{
+    const total=state.months.reduce((sum,m)=>sum+(m.wedding?Number(m.weddingAmount)||0:0)+(m.post?Number(m.postAmount)||0:0),0);
+    const doneMonths=state.months.filter(m=>m.wedding&&m.post&&m.spending).length;
+    const allTasks=phases.flatMap(p=>p.tasks.map((task,i)=>({phase:p.title,task,id:'task-'+(phases.slice(0,phases.indexOf(p)).reduce((s,x)=>s+x.tasks.length,0)+i)})));
+    const doneTasks=allTasks.filter(t=>state.timeline[t.id]).length;
+    const lines=[
+      '🌿 WEDDING & POST-WEDDING FINANCIAL PLANNER',
+      'Laporan progress rencana 24 bulan','',
+      `Tabungan terkumpul: ${rupiah(total)}`,
+      `Progress target Rp192.000.000: ${(total/TARGET*100).toLocaleString('id-ID',{maximumFractionDigits:1})}%`,
+      `Sisa target: ${rupiah(Math.max(0,TARGET-total))}`,
+      `Bulan dengan 3 checklist lengkap: ${doneMonths}/24`,
+      `Timeline eksekusi selesai: ${doneTasks}/${allTasks.length}`,'',
+      'RINCIAN TABUNGAN BULANAN',
+      ...state.months.map((m,i)=>`Bulan ${i+1}: Wedding ${m.wedding?'✓':'—'} (${rupiah(m.weddingAmount)}), Pasca-Nikah ${m.post?'✓':'—'} (${rupiah(m.postAmount)}), Pengeluaran terjaga ${m.spending?'✓':'—'}`),
+      '','TIMELINE EKSEKUSI',
+      ...phases.flatMap(p=>[p.title+' · '+p.range,...p.tasks.map((t,i)=>{const idx=phases.slice(0,phases.indexOf(p)).reduce((s,x)=>s+x.tasks.length,0)+i;return `${state.timeline['task-'+idx]?'✓':'○'} ${t}`;})]),
+      '','Target alokasi: Wedding Rp85.000.000 | Honeymoon Rp15.000.000 | Cadangan hidup Rp28.000.000 | Dana darurat & modal rumah Rp64.000.000'
+    ];
+    const report=lines.join('\n');
+    try{
+      if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(report);notify('Laporan berhasil disalin. Siap dikirim via WhatsApp!');}
+      else{const area=document.createElement('textarea');area.value=report;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();notify('Laporan disalin. Siap dikirim via WhatsApp!');}
+    }catch(e){prompt('Salin laporan berikut:',report);}
+  });
+  renderMonths();renderTimeline();updateDashboard();
+})();
+</script>
+</body>
+</html>
